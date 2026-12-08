@@ -4,16 +4,1038 @@
 	},
 	"language": "Solidity",
 	"output": {
-		"abi": [],
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "token_",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "whitelist_",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "umbralRetirada_",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "tipoCambio_",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "AliasVacio",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "DireccionCero",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "ImporteCero",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "itemId",
+						"type": "uint256"
+					}
+				],
+				"name": "ItemNoActivo",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "itemId",
+						"type": "uint256"
+					}
+				],
+				"name": "ItemNoEnInventario",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "itemId",
+						"type": "uint256"
+					}
+				],
+				"name": "ItemNoExiste",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "jugador",
+						"type": "address"
+					}
+				],
+				"name": "JugadorBaneado",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "jugador",
+						"type": "address"
+					}
+				],
+				"name": "JugadorNoRegistrado",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "jugador",
+						"type": "address"
+					}
+				],
+				"name": "NoPermitido",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "caller",
+						"type": "address"
+					}
+				],
+				"name": "NotOwner",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "Reentrada",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "importe",
+						"type": "uint256"
+					}
+				],
+				"name": "RetiradaFallida",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "itemId",
+						"type": "uint256"
+					}
+				],
+				"name": "SinStock",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "jugador",
+						"type": "address"
+					}
+				],
+				"name": "YaRegistrado",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "importe",
+						"type": "uint256"
+					}
+				],
+				"name": "FondosRetirados",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "jugador",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "itemId",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "precio",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "stockRestante",
+						"type": "uint256"
+					}
+				],
+				"name": "ItemComprado",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "itemId",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "nombre",
+						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "precio",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "stock",
+						"type": "uint256"
+					}
+				],
+				"name": "ItemCreado",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "itemId",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "bool",
+						"name": "activo",
+						"type": "bool"
+					}
+				],
+				"name": "ItemEstadoCambiado",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "de",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "para",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "itemId",
+						"type": "uint256"
+					}
+				],
+				"name": "ItemRegalado",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "jugador",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "operador",
+						"type": "address"
+					}
+				],
+				"name": "JugadorBaneadoEvent",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "jugador",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "operador",
+						"type": "address"
+					}
+				],
+				"name": "JugadorPermitido",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "jugador",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "aliasJugador",
+						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint64",
+						"name": "fechaAlta",
+						"type": "uint64"
+					}
+				],
+				"name": "JugadorRegistrado",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "jugador",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "ethEntregado",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "joyRecibido",
+						"type": "uint256"
+					}
+				],
+				"name": "SwapRealizado",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "jugador",
+						"type": "address"
+					}
+				],
+				"name": "banearJugador",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "jugador",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "itemId",
+						"type": "uint256"
+					}
+				],
+				"name": "cantidadDeItem",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "cantidad",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "itemId",
+						"type": "uint256"
+					}
+				],
+				"name": "comprarItem",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "comprarJoy",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "nombre",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "precio",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "stock",
+						"type": "uint256"
+					}
+				],
+				"name": "crearItem",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "itemId",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "jugador",
+						"type": "address"
+					}
+				],
+				"name": "getInventario",
+				"outputs": [
+					{
+						"internalType": "uint256[]",
+						"name": "itemIds",
+						"type": "uint256[]"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "cantidades",
+						"type": "uint256[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "itemId",
+						"type": "uint256"
+					}
+				],
+				"name": "getItem",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "string",
+								"name": "nombre",
+								"type": "string"
+							},
+							{
+								"internalType": "uint256",
+								"name": "precio",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "stock",
+								"type": "uint256"
+							},
+							{
+								"internalType": "bool",
+								"name": "activo",
+								"type": "bool"
+							}
+						],
+						"internalType": "struct JoyfeGame.Item",
+						"name": "item",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "jugador",
+						"type": "address"
+					}
+				],
+				"name": "getPerfil",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "nick",
+						"type": "string"
+					},
+					{
+						"internalType": "uint64",
+						"name": "fechaAlta",
+						"type": "uint64"
+					},
+					{
+						"internalType": "uint32",
+						"name": "itemsComprados",
+						"type": "uint32"
+					},
+					{
+						"internalType": "uint32",
+						"name": "nivel",
+						"type": "uint32"
+					},
+					{
+						"internalType": "bool",
+						"name": "registrado",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "jugador",
+						"type": "address"
+					}
+				],
+				"name": "permitirJugador",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "itemId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "destinatario",
+						"type": "address"
+					}
+				],
+				"name": "regalarItem",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "nick",
+						"type": "string"
+					}
+				],
+				"name": "registrar",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "itemId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "activo",
+						"type": "bool"
+					}
+				],
+				"name": "setItemActivo",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "nuevoTipoCambio",
+						"type": "uint256"
+					}
+				],
+				"name": "setTipoCambio",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "nuevoUmbral",
+						"type": "uint256"
+					}
+				],
+				"name": "setUmbralRetirada",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "tipoCambio",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "token",
+				"outputs": [
+					{
+						"internalType": "contract IJoyfeToken",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "totalItems",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "umbralRetirada",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "whitelist",
+				"outputs": [
+					{
+						"internalType": "contract IJoyfeWhitelist",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"stateMutability": "payable",
+				"type": "receive"
+			}
+		],
 		"devdoc": {
+			"details": "Es el único contrato con el que habla el jugador. Internamente llama a      JoyfeWhitelist (para saber si puede jugar) y a JoyfeToken (para mintear      y cobrar JOY). Acumula el ETH de los swaps y lo envía automáticamente al      owner cuando se alcanza el umbral configurado.",
 			"kind": "dev",
-			"methods": {},
+			"methods": {
+				"banearJugador(address)": {
+					"params": {
+						"jugador": "Dirección del jugador."
+					}
+				},
+				"cantidadDeItem(address,uint256)": {
+					"params": {
+						"itemId": "Identificador del ítem.",
+						"jugador": "Dirección del jugador."
+					},
+					"returns": {
+						"cantidad": "Unidades en el inventario."
+					}
+				},
+				"comprarItem(uint256)": {
+					"details": "Requiere haber hecho `approve` a este contrato por el precio del ítem.",
+					"params": {
+						"itemId": "Identificador del ítem."
+					}
+				},
+				"comprarJoy()": {
+					"details": "Si tras el swap el saldo del contrato alcanza el umbral, el ETH se      envía automáticamente al owner (sin función de retirada manual)."
+				},
+				"constructor": {
+					"params": {
+						"tipoCambio_": "JOY que se entregan por 1 ETH.",
+						"token_": "Dirección del contrato JoyfeToken.",
+						"umbralRetirada_": "Umbral en wei a partir del cual se retira el ETH (testnet: 0.01 ETH).",
+						"whitelist_": "Dirección del contrato JoyfeWhitelist."
+					}
+				},
+				"crearItem(string,uint256,uint256)": {
+					"params": {
+						"nombre": "Nombre del ítem.",
+						"precio": "Precio en JOY (18 decimales).",
+						"stock": "Unidades disponibles."
+					},
+					"returns": {
+						"itemId": "Identificador del ítem creado."
+					}
+				},
+				"getInventario(address)": {
+					"params": {
+						"jugador": "Dirección del jugador."
+					},
+					"returns": {
+						"cantidades": "Cantidad de cada ítem.",
+						"itemIds": "Identificadores de los ítems poseídos."
+					}
+				},
+				"getItem(uint256)": {
+					"params": {
+						"itemId": "Identificador del ítem."
+					},
+					"returns": {
+						"item": "Datos del ítem."
+					}
+				},
+				"getPerfil(address)": {
+					"params": {
+						"jugador": "Dirección del jugador."
+					},
+					"returns": {
+						"fechaAlta": "Timestamp del registro.",
+						"itemsComprados": "Número de ítems comprados.",
+						"nick": "Alias del jugador.",
+						"nivel": "Nivel actual del jugador.",
+						"registrado": "true si el jugador existe."
+					}
+				},
+				"permitirJugador(address)": {
+					"params": {
+						"jugador": "Dirección del jugador."
+					}
+				},
+				"regalarItem(uint256,address)": {
+					"params": {
+						"destinatario": "Jugador registrado que lo recibe.",
+						"itemId": "Ítem a regalar."
+					}
+				},
+				"registrar(string)": {
+					"details": "Debe estar permitido y no baneado en la whitelist. No admite datos personales.",
+					"params": {
+						"nick": "Nick del jugador."
+					}
+				},
+				"setItemActivo(uint256,bool)": {
+					"params": {
+						"activo": "Nuevo estado.",
+						"itemId": "Identificador del ítem."
+					}
+				},
+				"setTipoCambio(uint256)": {
+					"params": {
+						"nuevoTipoCambio": "JOY por 1 ETH."
+					}
+				},
+				"setUmbralRetirada(uint256)": {
+					"params": {
+						"nuevoUmbral": "Umbral en wei."
+					}
+				}
+			},
+			"stateVariables": {
+				"_inventario": {
+					"details": "Inventario: jugador => itemId => cantidad."
+				},
+				"_inventarioIds": {
+					"details": "Lista de itemId que el jugador ha tenido alguna vez (para consultas)."
+				},
+				"_items": {
+					"details": "Ítems del catálogo por id."
+				},
+				"_jugadores": {
+					"details": "Datos de cada jugador registrado."
+				},
+				"_retirando": {
+					"details": "Guarda contra reentrancia en la retirada automática."
+				}
+			},
 			"title": "JoyfeGame",
 			"version": 1
 		},
 		"userdoc": {
+			"errors": {
+				"AliasVacio()": [
+					{
+						"notice": "El alias está vacío."
+					}
+				],
+				"DireccionCero()": [
+					{
+						"notice": "La dirección indicada es la dirección cero."
+					}
+				],
+				"ImporteCero()": [
+					{
+						"notice": "Se ha enviado ETH cero en el swap."
+					}
+				],
+				"ItemNoActivo(uint256)": [
+					{
+						"notice": "El ítem no está activo."
+					}
+				],
+				"ItemNoEnInventario(uint256)": [
+					{
+						"notice": "El jugador no tiene ese ítem en el inventario."
+					}
+				],
+				"ItemNoExiste(uint256)": [
+					{
+						"notice": "El ítem no existe en el catálogo."
+					}
+				],
+				"JugadorBaneado(address)": [
+					{
+						"notice": "El jugador está baneado y no puede operar."
+					}
+				],
+				"JugadorNoRegistrado(address)": [
+					{
+						"notice": "El jugador no está registrado en el juego."
+					}
+				],
+				"NoPermitido(address)": [
+					{
+						"notice": "La dirección no está permitida en la whitelist."
+					}
+				],
+				"NotOwner(address)": [
+					{
+						"notice": "El llamante no es el owner del contrato."
+					}
+				],
+				"Reentrada()": [
+					{
+						"notice": "Reentrada detectada durante la retirada automática."
+					}
+				],
+				"RetiradaFallida(address,uint256)": [
+					{
+						"notice": "La retirada de ETH al owner ha fallado."
+					}
+				],
+				"SinStock(uint256)": [
+					{
+						"notice": "No hay stock suficiente del ítem."
+					}
+				],
+				"YaRegistrado(address)": [
+					{
+						"notice": "El jugador ya está registrado."
+					}
+				]
+			},
+			"events": {
+				"FondosRetirados(address,uint256)": {
+					"notice": "Se emite al enviar automáticamente el ETH acumulado al owner."
+				},
+				"ItemComprado(address,uint256,uint256,uint256)": {
+					"notice": "Se emite al comprar un ítem con JOY."
+				},
+				"ItemCreado(uint256,string,uint256,uint256)": {
+					"notice": "Se emite al crear un ítem del catálogo."
+				},
+				"ItemEstadoCambiado(uint256,bool)": {
+					"notice": "Se emite al activar o desactivar un ítem."
+				},
+				"ItemRegalado(address,address,uint256)": {
+					"notice": "Se emite al regalar un ítem a otro jugador (funcionalidad libre)."
+				},
+				"JugadorBaneadoEvent(address,address)": {
+					"notice": "Se emite al banear un jugador."
+				},
+				"JugadorPermitido(address,address)": {
+					"notice": "Se emite al dar de alta (permitir) un jugador."
+				},
+				"JugadorRegistrado(address,string,uint64)": {
+					"notice": "Se emite al registrar un jugador con su alias."
+				},
+				"SwapRealizado(address,uint256,uint256)": {
+					"notice": "Se emite al comprar JOY con ETH."
+				}
+			},
 			"kind": "user",
-			"methods": {},
+			"methods": {
+				"banearJugador(address)": {
+					"notice": "Banea un jugador llamando a la whitelist."
+				},
+				"cantidadDeItem(address,uint256)": {
+					"notice": "Indica cuántas unidades de un ítem tiene un jugador."
+				},
+				"comprarItem(uint256)": {
+					"notice": "Compra un ítem del catálogo pagando con JOY."
+				},
+				"comprarJoy()": {
+					"notice": "Compra JOY enviando ETH al tipo de cambio fijo."
+				},
+				"constructor": {
+					"notice": "Despliega el juego enlazando token y whitelist."
+				},
+				"crearItem(string,uint256,uint256)": {
+					"notice": "Crea un ítem nuevo en el catálogo."
+				},
+				"getInventario(address)": {
+					"notice": "Devuelve el inventario de un jugador."
+				},
+				"getItem(uint256)": {
+					"notice": "Devuelve los datos de un ítem del catálogo."
+				},
+				"getPerfil(address)": {
+					"notice": "Devuelve el perfil de un jugador."
+				},
+				"owner()": {
+					"notice": "Owner del juego: administra el catálogo y recibe el ETH."
+				},
+				"permitirJugador(address)": {
+					"notice": "Da de alta (permite) un jugador llamando a la whitelist."
+				},
+				"regalarItem(uint256,address)": {
+					"notice": "Funcionalidad libre: regala un ítem del inventario a otro jugador."
+				},
+				"registrar(string)": {
+					"notice": "Registra al llamante con un nick."
+				},
+				"setItemActivo(uint256,bool)": {
+					"notice": "Activa o desactiva un ítem del catálogo."
+				},
+				"setTipoCambio(uint256)": {
+					"notice": "Cambia el tipo de cambio ETH→JOY."
+				},
+				"setUmbralRetirada(uint256)": {
+					"notice": "Cambia el umbral de retirada automática de ETH."
+				},
+				"tipoCambio()": {
+					"notice": "Tipo de cambio fijo: JOY que se reciben por 1 ETH."
+				},
+				"token()": {
+					"notice": "Contrato del token JOY."
+				},
+				"totalItems()": {
+					"notice": "Número de ítems creados en el catálogo."
+				},
+				"umbralRetirada()": {
+					"notice": "Umbral de ETH a partir del cual se retira automáticamente al owner."
+				},
+				"whitelist()": {
+					"notice": "Contrato de la whitelist."
+				}
+			},
 			"notice": "Punto de entrada de la economía on-chain de JoyfeGame.",
 			"version": 1
 		}
@@ -28,18 +1050,18 @@
 			"bytecodeHash": "ipfs"
 		},
 		"optimizer": {
-			"enabled": false,
+			"enabled": true,
 			"runs": 200
 		},
 		"remappings": []
 	},
 	"sources": {
 		"JoyfeGame/Contracts/JoyfeGame.sol": {
-			"keccak256": "0xab29eaaaee33ca4c0de3e1b0908e73d085a6e3bc3590187449bfb93d485671b4",
+			"keccak256": "0xcf16db7ddaf469bffdaff49dfb7594fce6b7a099d131f0815c6cd87e6cd39189",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://d82fe8fbdd364be41b9de1fa5230d52f39380ebd7d41244452a8271765e64892",
-				"dweb:/ipfs/QmdxrSrYSdKuYX6nFEFeekqChM4djroWHievZCGDvp15ky"
+				"bzz-raw://b8a21f5952d2beae9761379eca064730af053220d18dd753d7f2ce37681becb2",
+				"dweb:/ipfs/Qmbt2ZGmYq8cGNQMJH2o4ScQv3yviYRp3V6Wpor9ABnZDP"
 			]
 		}
 	},

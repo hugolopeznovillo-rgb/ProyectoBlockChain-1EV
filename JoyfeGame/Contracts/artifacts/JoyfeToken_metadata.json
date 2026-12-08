@@ -1,0 +1,552 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "propietario",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "gastador",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "disponible",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "necesario",
+						"type": "uint256"
+					}
+				],
+				"name": "AllowanceInsuficiente",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "caller",
+						"type": "address"
+					}
+				],
+				"name": "NotMinter",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "caller",
+						"type": "address"
+					}
+				],
+				"name": "NotOwner",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "cuenta",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "saldo",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "necesario",
+						"type": "uint256"
+					}
+				],
+				"name": "SaldoInsuficiente",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "ZeroAddress",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "spender",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "Approval",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "anterior",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "nuevo",
+						"type": "address"
+					}
+				],
+				"name": "MinterChanged",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "from",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "Transfer",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "propietario",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "gastador",
+						"type": "address"
+					}
+				],
+				"name": "allowance",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "cantidad",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "gastador",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "cantidad",
+						"type": "uint256"
+					}
+				],
+				"name": "approve",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "ok",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "cuenta",
+						"type": "address"
+					}
+				],
+				"name": "balanceOf",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "saldo",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "decimals",
+				"outputs": [
+					{
+						"internalType": "uint8",
+						"name": "",
+						"type": "uint8"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "destino",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "cantidad",
+						"type": "uint256"
+					}
+				],
+				"name": "mint",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "minter",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "name",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "nuevoMinter",
+						"type": "address"
+					}
+				],
+				"name": "setMinter",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "symbol",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "totalSupply",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "destino",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "cantidad",
+						"type": "uint256"
+					}
+				],
+				"name": "transfer",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "ok",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "origen",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "destino",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "cantidad",
+						"type": "uint256"
+					}
+				],
+				"name": "transferFrom",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "ok",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "Implementación propia de ERC-20 (sin dependencias externas para facilitar      la verificación en el explorador). La emisión está restringida: solo la      dirección autorizada (`minter`, que será el contrato JoyfeGame) puede mintear.",
+			"kind": "dev",
+			"methods": {
+				"approve(address,uint256)": {
+					"params": {
+						"cantidad": "Cantidad máxima autorizada.",
+						"gastador": "Dirección autorizada (JoyfeGame en el flujo de compra)."
+					},
+					"returns": {
+						"ok": "true si la autorización se ha registrado."
+					}
+				},
+				"constructor": {
+					"details": "El minter se asigna después con {setMinter}, cuando JoyfeGame ya existe."
+				},
+				"mint(address,uint256)": {
+					"details": "Solo puede llamarla la dirección autorizada (JoyfeGame).",
+					"params": {
+						"cantidad": "Cantidad de JOY a emitir.",
+						"destino": "Cuenta que recibe los tokens recién minteados."
+					}
+				},
+				"setMinter(address)": {
+					"details": "Solo el owner del token puede llamarla.",
+					"params": {
+						"nuevoMinter": "Nueva dirección autorizada (JoyfeGame)."
+					}
+				},
+				"transfer(address,uint256)": {
+					"params": {
+						"cantidad": "Cantidad de JOY (18 decimales).",
+						"destino": "Dirección que recibe los tokens."
+					},
+					"returns": {
+						"ok": "true si la transferencia se ha realizado."
+					}
+				},
+				"transferFrom(address,address,uint256)": {
+					"params": {
+						"cantidad": "Cantidad de JOY a transferir.",
+						"destino": "Cuenta que recibe los tokens.",
+						"origen": "Cuenta de la que se descuentan los tokens."
+					},
+					"returns": {
+						"ok": "true si la transferencia se ha realizado."
+					}
+				}
+			},
+			"title": "JoyfeToken",
+			"version": 1
+		},
+		"userdoc": {
+			"errors": {
+				"AllowanceInsuficiente(address,address,uint256,uint256)": [
+					{
+						"notice": "Allowance insuficiente para que el spender gaste tokens."
+					}
+				],
+				"NotMinter(address)": [
+					{
+						"notice": "El llamante no es la dirección autorizada para mintear."
+					}
+				],
+				"NotOwner(address)": [
+					{
+						"notice": "El llamante no es el owner del token."
+					}
+				],
+				"SaldoInsuficiente(address,uint256,uint256)": [
+					{
+						"notice": "Saldo insuficiente para realizar la transferencia."
+					}
+				],
+				"ZeroAddress()": [
+					{
+						"notice": "La dirección indicada es la dirección cero."
+					}
+				]
+			},
+			"events": {
+				"Approval(address,address,uint256)": {
+					"notice": "Se emite en cada approve."
+				},
+				"MinterChanged(address,address)": {
+					"notice": "Se emite cuando el owner cambia la dirección autorizada para mintear."
+				},
+				"Transfer(address,address,uint256)": {
+					"notice": "Se emite en cada transferencia de tokens."
+				}
+			},
+			"kind": "user",
+			"methods": {
+				"allowance(address,address)": {
+					"notice": "Allowances: propietario => gastador => cantidad."
+				},
+				"approve(address,uint256)": {
+					"notice": "Autoriza a `gastador` a gastar hasta `cantidad` JOY del llamante."
+				},
+				"balanceOf(address)": {
+					"notice": "Saldo de JOY de cada cuenta."
+				},
+				"constructor": {
+					"notice": "Despliega el token JOY y fija al desplegador como owner."
+				},
+				"decimals()": {
+					"notice": "Decimales del token."
+				},
+				"mint(address,uint256)": {
+					"notice": "Emite `cantidad` nuevos JOY a favor de `destino`."
+				},
+				"minter()": {
+					"notice": "Única dirección autorizada para mintear (JoyfeGame)."
+				},
+				"name()": {
+					"notice": "Nombre del token."
+				},
+				"owner()": {
+					"notice": "Owner del token (puede cambiar el minter)."
+				},
+				"setMinter(address)": {
+					"notice": "Cambia la dirección autorizada para mintear."
+				},
+				"symbol()": {
+					"notice": "Símbolo del token."
+				},
+				"totalSupply()": {
+					"notice": "Suministro total de JOY en circulación."
+				},
+				"transfer(address,uint256)": {
+					"notice": "Transfiere `cantidad` JOY desde el llamante a `destino`."
+				},
+				"transferFrom(address,address,uint256)": {
+					"notice": "Transfiere `cantidad` JOY de `origen` a `destino` usando el allowance."
+				}
+			},
+			"notice": "Moneda JOY del juego JoyfeGame (ERC-20, 18 decimales).",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"JoyfeGame/Contracts/JoyfeToken.sol": "JoyfeToken"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"JoyfeGame/Contracts/JoyfeToken.sol": {
+			"keccak256": "0xf4b4534bb6b629da2b8e4f8b117993a3399a0f4ff08f031b13f4cfa2de9ac4ee",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://74139fa53d21dcf58d7b27047f6b7b69f4f106c7edbb3c63d15fb8c4892d9f2c",
+				"dweb:/ipfs/Qmf1xgwXD6CBvNemzWhMW8S6qWZVpKDoMnoXrnwCZqMrwY"
+			]
+		}
+	},
+	"version": 1
+}
