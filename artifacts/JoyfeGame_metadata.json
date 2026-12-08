@@ -1,0 +1,47 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"title": "JoyfeGame",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"notice": "Punto de entrada de la economía on-chain de JoyfeGame.",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"JoyfeGame/Contracts/JoyfeGame.sol": "JoyfeGame"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"JoyfeGame/Contracts/JoyfeGame.sol": {
+			"keccak256": "0xab29eaaaee33ca4c0de3e1b0908e73d085a6e3bc3590187449bfb93d485671b4",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://d82fe8fbdd364be41b9de1fa5230d52f39380ebd7d41244452a8271765e64892",
+				"dweb:/ipfs/QmdxrSrYSdKuYX6nFEFeekqChM4djroWHievZCGDvp15ky"
+			]
+		}
+	},
+	"version": 1
+}

@@ -1,0 +1,47 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"title": "JoyfeToken",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"notice": "Moneda JOY del juego JoyfeGame (ERC-20, 18 decimales).",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"JoyfeGame/Contracts/JoyfeToken.sol": "JoyfeToken"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"JoyfeGame/Contracts/JoyfeToken.sol": {
+			"keccak256": "0x7ae45ea8eec8929c566d21cd21d2ed0dde43faa994fb67b0434b048dd444814f",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://48843948f0f109bbb5a407f327b01eaa2f705d7dbb19c1bedeadc5fc3b6d66cc",
+				"dweb:/ipfs/QmTgoLJgd6S3ntdXmMCmFo2QFgmJYwJGAnZLEPTEeWJPkP"
+			]
+		}
+	},
+	"version": 1
+}

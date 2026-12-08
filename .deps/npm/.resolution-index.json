@@ -1,0 +1,26 @@
+{
+  "JoyfeGame/Contracts/JoyfeGame.sol": {
+    "__sources__": {
+      "JoyfeGame/Contracts/JoyfeGame.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\n/// @title JoyfeGame\n/// @notice Punto de entrada de la economía on-chain de JoyfeGame.\ncontract JoyfeGame {\n}\n",
+        "file": "JoyfeGame/Contracts/JoyfeGame.sol"
+      }
+    }
+  },
+  "JoyfeGame/Contracts/JoyfeToken.sol": {
+    "__sources__": {
+      "JoyfeGame/Contracts/JoyfeToken.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\n/// @title JoyfeToken\n/// @notice Moneda JOY del juego JoyfeGame (ERC-20, 18 decimales).\ncontract JoyfeToken {\n}\n",
+        "file": "JoyfeGame/Contracts/JoyfeToken.sol"
+      }
+    }
+  },
+  "JoyfeGame/Contracts/JoyfeWhitelist.sol": {
+    "__sources__": {
+      "JoyfeGame/Contracts/JoyfeWhitelist.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\n/// @title JoyfeWhitelist\n/// @notice Registro de direcciones permitidas y baneadas de JoyfeGame.\ncontract JoyfeWhitelist {\n}\n",
+        "file": "JoyfeGame/Contracts/JoyfeWhitelist.sol"
+      }
+    }
+  }
+}

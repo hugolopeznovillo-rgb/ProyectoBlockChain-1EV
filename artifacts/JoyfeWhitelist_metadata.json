@@ -1,0 +1,47 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"title": "JoyfeWhitelist",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"notice": "Registro de direcciones permitidas y baneadas de JoyfeGame.",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"JoyfeGame/Contracts/JoyfeWhitelist.sol": "JoyfeWhitelist"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"JoyfeGame/Contracts/JoyfeWhitelist.sol": {
+			"keccak256": "0x7e902ddb35b5244775799315108c10c0f428ad6be2e2a6ee663223ccece8958c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://01b90c150ef14c0e0f692672eca7692509ddab9489e4be3b0869e8ab6928f9e1",
+				"dweb:/ipfs/QmSYNswGkS7SKzT5VjWn1tBguypJgmYjFHtXn48JJnNEp9"
+			]
+		}
+	},
+	"version": 1
+}
