@@ -1,38 +1,57 @@
 # Defensa de JoyfeGame
 
-## Regla para encontrar cualquier función
+## Coloca VS Code antes de empezar
 
-En VS Code, pulsa **Ctrl+P** para abrir uno de los tres contratos. Ya dentro, pulsa **Ctrl+Shift+O** y escribe el nombre de la función. Cada fila enlaza directamente al lugar que puedes mostrar.
+1. Pulsa **Ctrl+P**, abre `JoyfeGame.sol` y déjalo en la pestaña principal. Abre también `JoyfeToken.sol` y `JoyfeWhitelist.sol`.
+2. Usa **Ctrl+G** para saltar a una línea de la tabla. Para encontrar una función por nombre, usa **Ctrl+F**, busca `function nombre(` y pulsa **Esc**. Después de un salto, **Alt+←** vuelve al punto anterior.
+3. Ten a mano [DATOS.md](DATOS.md) para mostrar contratos y transacciones y el [Word de capturas](Evidencias/JoyfeGame_Capturas_Definitivo.docx) para mostrar resultados.
 
-| Si te preguntan por… | Empieza aquí | Qué debes poder localizar |
+## Recorrido oral de cuatro minutos
+
+| Tiempo | Abre | Sigue el flujo |
 |---|---|---|
-| F-1 · Quién emite JOY | [`JoyfeToken.mint`](Contracts/JoyfeToken.sol#L134) | `onlyMinter`, la dirección `minter`, el evento `Transfer` desde cero y `setMinter`. |
-| F-2 · Qué significa estar baneado | [`JoyfeWhitelist.permitir`](Contracts/JoyfeWhitelist.sol#L99) | El enum y el recorrido `SinRegistrar → Permitida → Baneada`. `desbanear` vuelve a `SinRegistrar`. |
-| F-3 · Cómo se llaman dos contratos | [`JoyfeGame.permitirJugador`](Contracts/JoyfeGame.sol#L173) | El owner llama a Game. Whitelist ve a Game como `msg.sender`, por eso necesita `setJuego`. |
-| F-4 · Qué se guarda en el registro | [`JoyfeGame.registrar`](Contracts/JoyfeGame.sol#L229) | Validaciones de alias y whitelist, escritura en `_jugadores` y evento. Un baneado encuentra primero `NoPermitido`. |
-| F-5 · De dónde salen los JOY | [`JoyfeGame.comprarJoy`](Contracts/JoyfeGame.sol#L242) | `msg.value` en wei, multiplicación por la tasa, división por `1 ether` y `token.mint`. |
-| F-6 · Quién administra el catálogo | [`JoyfeGame.crearItem`](Contracts/JoyfeGame.sol#L190) | `onlyOwner`, el ID asignado por `totalItems`, el `struct Item` y `setItemActivo`. |
-| F-7 · Para qué sirve `approve` | [`JoyfeGame.comprarItem`](Contracts/JoyfeGame.sol#L253) | El jugador autoriza un importe. Game gasta ese importe con `transferFrom` y el owner recibe los JOY. Un revert revierte también el stock. |
-| F-8 · Cómo se consulta un inventario | [`JoyfeGame.getInventario`](Contracts/JoyfeGame.sol#L331) | La lista de IDs y el mapping de cantidades. El perfil se obtiene con `getPerfil`. |
-| F-9 · Cuándo sale el ETH | [`JoyfeGame._retirarSiAlcanzaUmbral`](Contracts/JoyfeGame.sol#L295) | `address(this).balance`, comparación, llamada al owner, comprobación de éxito y evento. Se ejecuta desde `comprarJoy` o `receive`. |
-| F-10 · Qué cambia al regalar | [`JoyfeGame.regalarItem`](Contracts/JoyfeGame.sol#L272) | Se resta una unidad al emisor y se añade al destinatario. El stock del catálogo y los saldos JOY se mantienen. |
+| 0:00–0:45 | [Game, línea 158](Contracts/JoyfeGame.sol#L158) | Empieza por el constructor. Game guarda las referencias a Token y Whitelist y la dirección que lo desplegó como `owner`. Ese owner autoriza a Game con `setMinter` y `setJuego` en los otros contratos. |
+| 0:45–1:30 | [Game, línea 173](Contracts/JoyfeGame.sol#L173), [Whitelist, línea 99](Contracts/JoyfeWhitelist.sol#L99) y [Game, línea 229](Contracts/JoyfeGame.sol#L229) | El owner permite una dirección desde Game. Cuando Game llama a Whitelist, Whitelist recibe a **Game** como `msg.sender`. Después el jugador firma su propio registro y Game guarda el alias. |
+| 1:30–2:30 | [Game, línea 242](Contracts/JoyfeGame.sol#L242), [Token, línea 134](Contracts/JoyfeToken.sol#L134) y [Game, línea 295](Contracts/JoyfeGame.sol#L295) | Sigue el primer swap. `msg.value` llega en wei, Game calcula JOY y Token emite al jugador. Game ya tiene el ETH en su saldo cuando compara con el umbral. El segundo swap completa el umbral y envía el saldo acumulado al owner en esa transacción. |
+| 2:30–3:20 | [Token, línea 103](Contracts/JoyfeToken.sol#L103) y [Game, línea 253](Contracts/JoyfeGame.sol#L253) | El jugador aprueba el precio en Token y después compra en Game. Game comprueba el catálogo, actualiza stock y perfil y llama a `transferFrom`. El owner recibe los JOY. Si el cobro revierte, también revierten los cambios de Game. |
+| 3:20–4:00 | [Game, línea 272](Contracts/JoyfeGame.sol#L272) y [Game, línea 331](Contracts/JoyfeGame.sol#L331) | El regalo mueve una unidad entre inventarios. Enseña ambos inventarios antes y después y el evento `ItemRegalado`. El contador de compras mide compras y el stock mide unidades disponibles en la tienda. |
 
-## Orden para la demo
+## Mapa de preguntas por requisito
 
-1. Abre [DATOS.md](DATOS.md) y muestra las tres direcciones. En Remix, abre cada instancia compilada con **At Address** y confirma que la red es Sepolia.
-2. Usa el owner **A**, el comprador **B** y una cuenta **C** para los rechazos. Añade un segundo jugador **D** para el regalo. Configura los cuatro parámetros indicados en DATOS y consulta `minter()`, `juego()`, `umbralRetirada()` y `tipoCambio()`.
-3. Prueba los estados de C directamente en Whitelist. Si la dejas baneada, desbanéala antes de reutilizarla para aislar el baneo de Game. Desde Game, permite a B y D y banea a C. Registra a B y D con alias ficticios y comprueba el rechazo de C.
-4. Con B, intercambia **0,0006 ETH** por **0,6 JOY** partiendo de saldo ETH cero en Game. Reutiliza el swap como F-5 y como primer estado de F-9. El segundo swap, de **0,0004 ETH**, alcanza exactamente **0,001 ETH** y envía el acumulado al owner. Si ya hay ETH, consulta primero el saldo y ajusta los importes.
-5. Con A, crea un ítem con precio **200000000000000000** (0,2 JOY) y stock **3**. Desactívalo y actívalo. Con B, aprueba ese importe a Game, compra por el ID que emitió `ItemCreado` y comprueba el stock **2**. Deja **Value** en 0 para las llamadas no pagaderas.
-6. Consulta perfil e inventario de B. Regala el ítem de B a D, vuelve a consultar ambos inventarios y guarda capturas con la cuenta, la función y el resultado. Copia los hashes completos a DATOS.
+| Requisito | Contrato y línea | Dónde mirar después |
+|---|---|---|
+| F-1 · ¿Quién puede emitir JOY? | [Token 134 · mint](Contracts/JoyfeToken.sol#L134) | [Token 70 · onlyMinter](Contracts/JoyfeToken.sol#L70). `owner` asigna la dirección autorizada con [setMinter](Contracts/JoyfeToken.sol#L146). Mint aumenta saldo y suministro y emite `Transfer` desde la dirección cero. |
+| F-2 · ¿Cómo funciona el baneo? | [Whitelist 14 · Estado](Contracts/JoyfeWhitelist.sol#L14) | [Whitelist 99 · permitir](Contracts/JoyfeWhitelist.sol#L99) rechaza `Baneada`. [Whitelist 119 · desbanear](Contracts/JoyfeWhitelist.sol#L119) devuelve a `SinRegistrar`. `isAllowed` e `isBanned` consultan el enum. |
+| F-3 · ¿Cómo se comunican? | [Game 173 · permitirJugador](Contracts/JoyfeGame.sol#L173) | [Whitelist 71 · onlyOwnerOrJuego](Contracts/JoyfeWhitelist.sol#L71). Game administra el acceso de cara al owner y Whitelist guarda el estado. |
+| F-4 · ¿Qué se guarda al registrar? | [Game 229 · registrar](Contracts/JoyfeGame.sol#L229) | [Game 30 · Jugador](Contracts/JoyfeGame.sol#L30). Alias, alta, compras y nivel. Un alias vacío revierte con `AliasVacio`. Una cuenta baneada llega a `NoPermitido` porque la comprobación `isAllowed` va primero. |
+| F-5 · ¿Cómo se calcula el swap? | [Game 242 · comprarJoy](Contracts/JoyfeGame.sol#L242) | La tasa es JOY en unidades base por ETH. `joy = msg.value * tipoCambio / 1 ether`. Con tasa `10²¹`, `6 × 10¹⁴` wei producen `6 × 10¹⁷` unidades base, es decir, 0,6 JOY. |
+| F-6 · ¿Cómo se crea un ítem? | [Game 190 · crearItem](Contracts/JoyfeGame.sol#L190) | Usa `totalItems` para el ID, escribe el `struct Item` y emite `ItemCreado`. [Game 204 · setItemActivo](Contracts/JoyfeGame.sol#L204) cambia la disponibilidad. |
+| F-7 · ¿Por qué hay un approve separado? | [Game 253 · comprarItem](Contracts/JoyfeGame.sol#L253) | [Token 115 · transferFrom](Contracts/JoyfeToken.sol#L115). El titular es quien concede el permiso en Token. Cuando Game cobra, Token usa a Game como gastador y descuenta el importe del allowance. |
+| F-8 · ¿Cómo se consulta el perfil? | [Game 318 · getPerfil](Contracts/JoyfeGame.sol#L318) | [Game 331 · getInventario](Contracts/JoyfeGame.sol#L331). Se usa una lista de IDs para recorrer el inventario porque un mapping permite buscar por clave, pero carece de enumeración. Las llamadas `view` desde Remix son lecturas. |
+| F-9 · ¿Qué provoca la retirada? | [Game 295 · _retirarSiAlcanzaUmbral](Contracts/JoyfeGame.sol#L295) | Game comprueba el saldo en [comprarJoy](Contracts/JoyfeGame.sol#L242) y en [receive](Contracts/JoyfeGame.sol#L288). Si llega al umbral, `call` envía el saldo entero al owner y `FondosRetirados` registra el importe. |
+| F-10 · ¿Qué cambia en un regalo? | [Game 272 · regalarItem](Contracts/JoyfeGame.sol#L272) | Game comprueba que el emisor tiene una unidad y que el destinatario está registrado y sin baneo. Transfiere una unidad y emite `ItemRegalado`. Stock, JOY y número de compras conservan su valor. |
 
-## Preguntas para practicar sin leer
+## Cómo reproducir lo que queda en Sepolia
 
-- ¿Por qué 0,0006 ETH producen 0,6 JOY? Señala dónde están los 18 decimales y haz la cuenta.
-- ¿Por qué un mint directo falla aunque lo haga el owner? Abre `onlyMinter` y distingue owner de minter.
-- ¿Qué sucede si falla `transferFrom`? Sigue desde `comprarItem` hasta el token y explica la atomicidad.
-- ¿Por qué el segundo swap retira los dos ingresos? Señala cuándo `msg.value` ya forma parte del saldo.
-- ¿Qué cambió en cada inventario tras el regalo? Explica por qué el contador de compras no se incrementa.
-- ¿Qué limitación tiene la versión desplegada? Si se agota y se vuelve a adquirir el mismo ítem, `_anadirAlInventario` vuelve a guardar su ID. La cantidad del mapping sigue siendo correcta, pero `getInventario` puede mostrarlo repetido. Una corrección requiere desplegar una nueva versión de Game.
+En Remix, conecta MetaMask a Sepolia y recupera las instancias con las direcciones de [DATOS.md](DATOS.md). **A** es el owner y está registrado como `trinity`. **B** está registrado como `neo` y su dirección es `0x9987dA95967543cE0838F9E91C93eFd3f4ca1bB9`. **C** es la dirección baneada de pruebas `0x000000000000000000000000000000000000c01d`. La **Espada** ya existe con ID **0**, precio **0,2 JOY** y stock inicial **3**.
 
-Para tu README, redacta con tus palabras qué hace cada contrato, cómo se autorizan sus llamadas, en qué punto se ejecuta la retirada (umbral de producción de 10 ETH) y por qué añadiste el regalo de ítems.
+| Paso | Cuenta | En Remix | Captura o consulta |
+|---|---|---|---|
+| 1 | A | En Game, `setTipoCambio(1000000000000000000000)`. Si B tiene menos de 0,001 ETH más gas, envíale 0,001 ETH de prueba desde A. | Hash de la tasa. Comprueba `tipoCambio()` y `umbralRetirada() = 1000000000000000`. |
+| 2 | B | Con saldo inicial de Game en cero, Value **600000000000000 Wei** y `comprarJoy()`. Pon Value de nuevo a **0** tras el swap. | F-5 · `SwapRealizado`, mint `Transfer`, saldo de B **0,6 JOY** y saldo de Game **0,0006 ETH**. Guarda el saldo de Game como prueba previa de F-9. |
+| 3 | B | En Token, `approve(dirección de Game, 200000000000000000)`. Verifica `allowance(B, Game)`. En Game, `comprarItem(0)`. | F-7 · Los dos hashes, `ItemComprado` y `getItem(0)` con stock **2**. El saldo de B pasa de 0,6 a 0,4 JOY. |
+| 4 | Cualquiera | `getPerfil(B)` y `getInventario(B)`. | F-8 · `neo`, una compra e inventario con ID **0**, cantidad **1**. Registra como origen los hashes del registro y de la compra. |
+| 5 | B | Con Game en **0,0006 ETH**, Value **400000000000000 Wei** y `comprarJoy()`. Pon Value de nuevo a **0**. | F-9 · El segundo swap emite `FondosRetirados` por **0,001 ETH**. Enseña la transferencia interna al owner dentro del mismo hash y el saldo final de Game **0**. |
+| 6 | B | `regalarItem(0, dirección de A)`. Consulta ambos inventarios. | F-10 · `ItemRegalado`. B queda con 0 Espadas y A con 1. `cantidadDeItem(dirección, 0)` permite comprobar cada valor por separado. |
+
+Los importes del recorrido parten de un saldo ETH de Game de cero y de una única compra. Si estás retomando una sesión, comprueba los recibos y los saldos antes de repetir una escritura. Las capturas deben identificar cuenta o dirección, función o evento, resultado y hash cuando exista.
+
+## Preguntas para ensayar sin mirar
+
+- **¿En qué momento se mueve el ETH?** Al ejecutar una entrada pagadera el valor ya forma parte del saldo. Sigue `msg.value`, `address(this).balance`, la comparación con el umbral y `call{value: saldo}`. En producción el umbral previsto es **10 ETH** y en este despliegue de prueba es **0,001 ETH**.
+- **¿Qué protege la variable `_retirando`?** Se pone a `true` antes de la llamada externa y bloquea volver a entrar en la ruta de retirada mientras está en curso. Si falla el envío, `RetiradaFallida` revierte la operación.
+- **¿Qué puede hacer un jugador baneado?** Puede consultar los datos públicos. Las acciones de Game protegidas por `onlyAllowedPlayer` exigen registro y ausencia de baneo. [Game 143](Contracts/JoyfeGame.sol#L143) y [Game 229](Contracts/JoyfeGame.sol#L229) comprueban condiciones distintas.
+- **¿Qué significa `storage` en `comprarItem`?** La variable `item` referencia el ítem de `_items`, así que al restarle stock se actualiza el estado del contrato.
+- **¿Qué limitación tiene el inventario actual?** Si un jugador se queda con cero unidades y vuelve a adquirir el mismo ID, [`_anadirAlInventario`](Contracts/JoyfeGame.sol#L376) vuelve a añadir el ID a la lista. `cantidadDeItem` sigue mostrando la cantidad real. `getInventario` puede listar el ID dos veces. Una futura versión puede recordar qué IDs ya están en la lista con un mapping de booleanos.
+
+Para redactar tu README, explica tú el recorrido de una compra desde que A permite a B hasta que B regala el ítem. Incluye la función de cada contrato, quién autoriza a Game, qué desencadena la retirada, el umbral previsto de 10 ETH en producción y por qué el regalo tiene sentido en el juego. El enunciado exige que el texto sea tuyo.
