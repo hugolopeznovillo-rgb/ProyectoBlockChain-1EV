@@ -31,15 +31,17 @@
 | F-9 · ¿Qué provoca la retirada? | [Game 295 · _retirarSiAlcanzaUmbral](Contracts/JoyfeGame.sol#L295) | Game comprueba el saldo en [comprarJoy](Contracts/JoyfeGame.sol#L242) y en [receive](Contracts/JoyfeGame.sol#L288). Si llega al umbral, `call` envía el saldo entero al owner y `FondosRetirados` registra el importe. |
 | F-10 · ¿Qué cambia en un regalo? | [Game 272 · regalarItem](Contracts/JoyfeGame.sol#L272) | Game comprueba que el emisor tiene una unidad y que el destinatario está registrado y sin baneo. Transfiere una unidad y emite `ItemRegalado`. Stock, JOY y número de compras conservan su valor. |
 
-## Cómo reproducir lo que queda en Sepolia
+## Orden de la demostración en Sepolia
+
+La sesión registrada en [DATOS.md](DATOS.md) hizo ambos swaps antes de comprar. B recibió 0,6 JOY y luego 0,4 JOY. Al pagar 0,2 JOY por la Espada quedó con 0,8 JOY. Durante la defensa puedes abrir los recibos de esa sesión y las capturas del Word para mostrar la secuencia completa.
 
 En Remix, conecta MetaMask a Sepolia y recupera las instancias con las direcciones de [DATOS.md](DATOS.md). **A** es el owner y está registrado como `trinity`. **B** está registrado como `neo` y su dirección es `0x9987dA95967543cE0838F9E91C93eFd3f4ca1bB9`. **C** es la dirección baneada de pruebas `0x000000000000000000000000000000000000c01d`. La **Espada** ya existe con ID **0**, precio **0,2 JOY** y stock inicial **3**.
 
 | Paso | Cuenta | En Remix | Captura o consulta |
 |---|---|---|---|
-| 1 | A | En Game, `setTipoCambio(1000000000000000000000)`. Si B tiene menos de 0,001 ETH más gas, envíale 0,001 ETH de prueba desde A. | Hash de la tasa. Comprueba `tipoCambio()` y `umbralRetirada() = 1000000000000000`. |
+| 1 | A | Consulta `tipoCambio()` y `umbralRetirada()`. Si B tiene menos de 0,001 ETH más gas, envíale 0,001 ETH de prueba desde A. | En el despliegue actual ya se confirmó `tipoCambio() = 1000000000000000000000` y `umbralRetirada() = 1000000000000000`. Los hashes están en DATOS. |
 | 2 | B | Con saldo inicial de Game en cero, Value **600000000000000 Wei** y `comprarJoy()`. Pon Value de nuevo a **0** tras el swap. | F-5 · `SwapRealizado`, mint `Transfer`, saldo de B **0,6 JOY** y saldo de Game **0,0006 ETH**. Guarda el saldo de Game como prueba previa de F-9. |
-| 3 | B | En Token, `approve(dirección de Game, 200000000000000000)`. Verifica `allowance(B, Game)`. En Game, `comprarItem(0)`. | F-7 · Los dos hashes, `ItemComprado` y `getItem(0)` con stock **2**. El saldo de B pasa de 0,6 a 0,4 JOY. |
+| 3 | B | En Token, `approve(dirección de Game, 200000000000000000)`. Verifica `allowance(B, Game)`. En Game, `comprarItem(0)`. | F-7 · Los dos hashes, `ItemComprado` y `getItem(0)` con stock **2**. El saldo de B disminuye en 0,2 JOY. |
 | 4 | Cualquiera | `getPerfil(B)` y `getInventario(B)`. | F-8 · `neo`, una compra e inventario con ID **0**, cantidad **1**. Registra como origen los hashes del registro y de la compra. |
 | 5 | B | Con Game en **0,0006 ETH**, Value **400000000000000 Wei** y `comprarJoy()`. Pon Value de nuevo a **0**. | F-9 · El segundo swap emite `FondosRetirados` por **0,001 ETH**. Enseña la transferencia interna al owner dentro del mismo hash y el saldo final de Game **0**. |
 | 6 | B | `regalarItem(0, dirección de A)`. Consulta ambos inventarios. | F-10 · `ItemRegalado`. B queda con 0 Espadas y A con 1. `cantidadDeItem(dirección, 0)` permite comprobar cada valor por separado. |
