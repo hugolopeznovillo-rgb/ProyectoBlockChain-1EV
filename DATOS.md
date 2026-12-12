@@ -10,7 +10,7 @@ EOA del despliegue (owner): [`0xDce377cc6083A1A8DC5F6632113D48E415649A13`](https
 | JoyfeWhitelist | `0xccDA342588294B7C57005b34c188CcE644f1CEf8` | [Sourcify](https://repo.sourcify.dev/11155111/0xccDA342588294B7C57005b34c188CcE644f1CEf8) · [Blockscout](https://eth-sepolia.blockscout.com/address/0xccDA342588294B7C57005b34c188CcE644f1CEf8?tab=contract) · [Etherscan](https://sepolia.etherscan.io/address/0xccDA342588294B7C57005b34c188CcE644f1CEf8#code) |
 | JoyfeGame | `0xe48cABe286a587ceC587D7a14A429a9256d1dDb3` | [Sourcify](https://repo.sourcify.dev/11155111/0xe48cabe286a587cec587d7a14a429a9256d1ddb3) · [Blockscout](https://eth-sepolia.blockscout.com/address/0xe48cABe286a587ceC587D7a14A429a9256d1dDb3?tab=contract) · [Etherscan](https://sepolia.etherscan.io/address/0xe48cABe286a587ceC587D7a14A429a9256d1dDb3#code) |
 
-Solidity `0.8.34+commit.80d5c536`, optimizador activado con 200 ejecuciones y versión EVM predeterminada del compilador (`osaka`). Sourcify confirma coincidencia exacta del bytecode de creación y de ejecución de los tres contratos y Blockscout muestra el código verificado. La verificación solicitada por la rúbrica en Etherscan sigue pendiente.
+Solidity `0.8.34+commit.80d5c536`, optimizador activado con 200 ejecuciones y versión EVM predeterminada del compilador (`osaka`). Los tres contratos muestran `Source Code Verified` en Etherscan. Sourcify confirma coincidencia exacta del bytecode de creación y de ejecución, y Blockscout también muestra el código verificado. Los archivos Standard JSON usados para Etherscan están en [Etherscan-Verification/](Etherscan-Verification/).
 
 | Creación | TX en Sepolia |
 |---|---|
